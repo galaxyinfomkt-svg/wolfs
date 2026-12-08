@@ -15,7 +15,7 @@ export function HeroStars() {
         <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
       </svg>
       <span className="tracking-[2px] text-[#FBBC05]" aria-label="5 out of 5 stars">★★★★★</span>
-      <span>{REVIEW_RATING} on Google</span>
+      <span>{REVIEW_RATING} · {BUSINESS.reviews.count} Google reviews</span>
       <span aria-hidden="true">·</span>
       <a href="#reviews" className="font-semibold underline underline-offset-4">Read reviews</a>
     </p>
