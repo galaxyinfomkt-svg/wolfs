@@ -6,7 +6,7 @@ import { getCityBySlug, getServiceBySlug, getNearbyCities, generateAllParams, SE
 import { getCoords } from "../../data/cityCoords";
 import { getLocalContent, prioritiseByExposure, localPainPoint } from "../../data/localContent";
 import { BUSINESS, SINCE } from "../../../config/business";
-import { cappedTitle, cappedDescription, assertMeta } from "../../../config/meta";
+import { cappedTitle, firstFittingDescription, assertMeta } from "../../../config/meta";
 import { businessRef, faqLd } from "../../../config/schema";
 import LazyIframe from "../../components/LazyIframe";
 import FormEmbed from "../../components/FormEmbed";
@@ -15,7 +15,7 @@ import CallCtaBlock from "../../components/CallCtaBlock";
 import ReviewsSection from "../../components/ReviewsSection";
 import { HeroStars, HeroCtas } from "../../components/HeroBits";
 import LocalProfile from "../../components/LocalProfile";
-import { nearestWork } from "../../data/nearestWork";
+import { nearestWork, nearestJobPhrase } from "../../data/nearestWork";
 import { cityProfile } from "../../data/cityProfiles";
 import RepairMinimumBar from "../../components/RepairMinimumBar";
 import { isCityServiceIndexable } from "../../../config/indexing";
@@ -36,9 +36,15 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const coords = getCoords(citySlug);
   const local = getLocalContent(city, service);
   const title = cappedTitle(service.shortName, city.name);
-  const description = cappedDescription(
-    `${service.shortName} in ${city.name}, ${STATE_ABBR} — ${local.metaHook}. Wolf's Siding installs it with our own crew. Free written estimates.`
-  );
+  const proof = nearestJobPhrase(citySlug);
+  const lead = `${service.shortName} in ${city.name}, ${STATE_ABBR} by our own crew, rated ${REVIEW_RATING} on Google (${BUSINESS.reviews.count} reviews)`;
+  const description = firstFittingDescription([
+    `${lead}${proof ? `; ${proof}` : ""}. Free written estimate.`,
+    `${lead}${proof ? `; ${proof}` : ""}. Free estimate.`,
+    `${lead}${proof ? `; ${proof}` : ""}.`,
+    `${lead}. Free written estimate.`,
+    `${lead}.`,
+  ]);
   assertMeta(title, description, `/${citySlug}/${serviceSlug}`);
 
   return {

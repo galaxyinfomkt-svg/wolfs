@@ -53,6 +53,13 @@ export function fitTitle(main: string): string {
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,:;—-]+$/, "") + "…";
 }
 
+/** First variant that fits the cap with the phone appended; falls back to clamping the last one. */
+export function firstFittingDescription(variants: string[]): string {
+  const phone = BUSINESS.phone;
+  for (const v of variants) if (`${v} ${phone}`.length <= DESC_MAX) return `${v} ${phone}`;
+  return cappedDescription(variants[variants.length - 1]);
+}
+
 /** Clamp a description to the cap on a word boundary, keeping the phone at the end. */
 export function cappedDescription(body: string): string {
   const phone = BUSINESS.phone;

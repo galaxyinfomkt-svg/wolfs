@@ -40,3 +40,14 @@ export function nearestWork(citySlug: string, count = 5): NearbyJob[] {
     .sort((a, b) => a.miles - b.miles)
     .slice(0, count);
 }
+
+/** Short proof line for meta descriptions: the closest real job, with distance.
+    "a real job right here in Norwood" or "a real job 3 mi away in Marlborough".
+    Empty when we have no MA job with a known distance. */
+export function nearestJobPhrase(citySlug: string): string {
+  const [job] = nearestWork(citySlug, 1);
+  if (!job) return "";
+  const town = (job.place ?? "").split(",")[0];
+  if (!town) return "";
+  return job.citySlug === citySlug ? `a real job right here in ${town}` : `a real job ${job.miles} mi away in ${town}`;
+}

@@ -6,7 +6,7 @@ import { CITIES, SERVICES, getCityBySlug, getNearbyCities, generateCityParams, g
 import { getCoords } from "../data/cityCoords";
 import { getCityLocal } from "../data/localContent";
 import { BUSINESS, SINCE, IN_TRADE_SINCE, CITIES_SERVED } from "../../config/business";
-import { cappedTitle, cappedDescription, assertMeta } from "../../config/meta";
+import { cappedTitle, firstFittingDescription, assertMeta } from "../../config/meta";
 import { businessRef } from "../../config/schema";
 import LazyIframe from "../components/LazyIframe";
 import FormEmbed from "../components/FormEmbed";
@@ -15,7 +15,7 @@ import CallCtaBlock from "../components/CallCtaBlock";
 import ServiceTiles from "../components/ServiceTiles";
 import ProjectBento from "../components/ProjectBento";
 import LocalProfile from "../components/LocalProfile";
-import { nearestWork } from "../data/nearestWork";
+import { nearestWork, nearestJobPhrase } from "../data/nearestWork";
 import ReviewsSection from "../components/ReviewsSection";
 import { HeroStars, HeroCtas } from "../components/HeroBits";
 import CityServiceBrief from "../components/CityServiceBrief";
@@ -34,9 +34,14 @@ export async function generateMetadata({ params }: { params: Promise<{ city: str
   const cityLocalMeta = getCityLocal(city);
   const hook = cityLocalMeta.metaHook.replace(/^siding /, "");
   const title = cappedTitle("Siding Contractor", city.name);
-  const description = cappedDescription(
-    `Siding in ${city.name}, ${STATE_ABBR} — ${hook}. Vinyl, Hardie, cedar & clapboard by Wolf's Siding. Free estimates.`
-  );
+  const proof = nearestJobPhrase(slug);
+  const lead = `Siding in ${city.name}, ${STATE_ABBR}: rated ${REVIEW_RATING} on Google (${BUSINESS.reviews.count} reviews)${proof ? `, ${proof}` : ""}.`;
+  const description = firstFittingDescription([
+    `${lead} Vinyl, Hardie & clapboard, ${hook}. Free estimates.`,
+    `${lead} Vinyl, Hardie & clapboard. Free estimates.`,
+    `${lead} Free estimates.`,
+    lead,
+  ]);
   assertMeta(title, description, `/${slug}`);
 
   return {
