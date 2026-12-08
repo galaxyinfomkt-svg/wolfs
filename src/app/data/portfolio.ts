@@ -66,6 +66,8 @@ const FILE: Record<string, string> = {
   "blue-gray-colonial-walpole-ma": "walpole-ma-blue-gray-colonial-lap-siding",
   "hardie-plank-two-family-cambridge-ma": "cambridge-ma-hardie-plank-pvc-trim-two-family",
   "wood-board-and-batten-cambridge-ma": "cambridge-ma-wood-board-and-batten-hardie-lap",
+  "green-two-family-stoughton-ma": "stoughton-ma-green-two-family-porch-siding",
+  "two-tone-gray-two-family-norwood-ma": "norwood-ma-two-tone-gray-two-family-siding",
 };
 
 const p = (slug: string, n: number, alt: string, width = 1800, height = 1350): CasePhoto => ({
@@ -86,7 +88,7 @@ export const TOWN_GEO: Record<string, [number, number]> = {
   "Stoddard, NH": [43.0786, -72.1145], "Pelham, NH": [42.7345, -71.3245], "Laconia, NH": [43.5279, -71.4704],
   "Seabrook, NH": [42.8948, -70.8712], "Sandown, NH": [42.9287, -71.187],
   "Holliston, MA": [42.2001, -71.4245], "Sudbury, MA": [42.3834, -71.4162], "Marlborough, MA": [42.3459, -71.5523],
-  "Walpole, MA": [42.1418, -71.2495], "Cambridge, MA": [42.3736, -71.1097],
+  "Walpole, MA": [42.1418, -71.2495], "Cambridge, MA": [42.3736, -71.1097], "East Providence, RI": [41.8137, -71.3701],
 };
 
 export const PORTFOLIO: PortfolioCase[] = [
@@ -560,6 +562,73 @@ export const PORTFOLIO: PortfolioCase[] = [
       p("wood-board-and-batten-cambridge-ma", 8, "The building before the renovation, with the crew's van out front"),
     ],
   },
+  /* ── Jobs from the Drive "09/14/2026 NOVOS" photos. The folders had no town;
+        the town comes from each photo's original GPS, checked against the
+        official town boundary (Census TIGER), before the GPS was removed. ── */
+  {
+    slug: "green-two-family-stoughton-ma",
+    title: "Green Two-Family with a New Porch",
+    thesis: "Green lap siding, white trim and a new front porch and rear deck on a two-family home in Stoughton.",
+    city: "Stoughton",
+    state: "MA",
+    citySlug: "stoughton",
+    style: "Two-family",
+    look: "Green lap siding · white trim",
+    facts: [
+      { label: "Location", value: "Stoughton, MA" },
+      { label: "Home", value: "Two-family, front porch and rear deck" },
+      { label: "Siding", value: "Green horizontal lap" },
+      { label: "Trim", value: "White" },
+    ],
+    story: [
+      "A two-and-a-half-story two-family home finished in green lap siding, with white corner boards, window casings and rake trim. The front gable sits over a new covered porch with wood railings and steps.",
+      "Around the back, the siding runs down to a new raised deck with stairs to the yard, and the side walls carry the same green lap from the foundation to the eaves.",
+    ],
+    highlights: [
+      "Green lap siding on every wall",
+      "White corners, window casings and rake boards",
+      "Siding finished around a new front porch",
+      "Rear elevation finished around a new deck",
+    ],
+    photos: [
+      p("green-two-family-stoughton-ma", 1, "Green two-family home with a new front porch in Stoughton, MA"),
+      p("green-two-family-stoughton-ma", 2, "Side and rear of the Stoughton two-family with the deck stairs"),
+      p("green-two-family-stoughton-ma", 3, "Rear deck against the green lap siding"),
+      p("green-two-family-stoughton-ma", 4, "Front gable and covered porch with wood railings"),
+    ],
+  },
+  {
+    slug: "two-tone-gray-two-family-norwood-ma",
+    title: "Two-Tone Gray Two-Family",
+    thesis: "Light gray and charcoal lap siding with white trim on a new two-family with dormers in Norwood.",
+    city: "Norwood",
+    state: "MA",
+    citySlug: "norwood",
+    style: "Two-family, new construction",
+    look: "Light gray and charcoal lap siding · white trim",
+    facts: [
+      { label: "Location", value: "Norwood, MA" },
+      { label: "Home", value: "New two-family with dormers" },
+      { label: "Siding", value: "Light gray and charcoal horizontal lap" },
+      { label: "Trim", value: "White" },
+    ],
+    story: [
+      "A new two-family home with front dormers and two entries under small gable roofs. Most of the house is in light gray lap siding; one section is set off in charcoal, which gives the long side wall two tones.",
+      "White corner boards, window casings and rake trim run across both colors, and the dormers and gables are sided to the same line as the main walls.",
+    ],
+    highlights: [
+      "Light gray and charcoal lap siding",
+      "White trim across both siding colors",
+      "Dormers and gables finished to match",
+      "Two covered entries on the front",
+    ],
+    photos: [
+      p("two-tone-gray-two-family-norwood-ma", 1, "New two-family in Norwood, MA with light gray lap siding, seen from the street"),
+      p("two-tone-gray-two-family-norwood-ma", 2, "Front of the Norwood two-family with dormers and two entries"),
+      p("two-tone-gray-two-family-norwood-ma", 3, "Front corner of the gray two-family"),
+      p("two-tone-gray-two-family-norwood-ma", 4, "Side wall in light gray and charcoal lap siding"),
+    ],
+  },
   /* ── Earlier projects already on the site (same URLs). Their photos used to
         be served from the GHL CDN with the exact GPS of the client's house;
         they are now local, cleaned, and geotagged to the town centre. The
@@ -734,21 +803,18 @@ export interface RecentWork {
 
 export const RECENT_WORK: RecentWork[] = [
   { src: "/projects/obras-recentes/boston-ma-four-story-apartment-siding.jpg", caption: "Four-story apartment building", place: "Boston, MA" },
-  { src: "/projects/obras-recentes/norwood-ma-three-story-gray-blue-siding.jpg", caption: "Three-story home, gray and blue", place: "Norwood, MA" },
   { src: "/projects/obras-recentes/woburn-ma-multi-family-house-wrap.jpg", caption: "Multi-family house wrap", place: "Woburn, MA" },
   { src: "/projects/obras-recentes/edgartown-ma-new-construction-crew.jpg", caption: "Crew on a new build", place: "Edgartown, MA" },
   { src: "/projects/obras-recentes/sandown-nh-modern-home-siding.jpg", caption: "Modern home with black windows", place: "Sandown, NH" },
   { src: "/projects/obras-recentes/rhode-island-blue-gray-siding-stone.jpg", caption: "Blue-gray siding with stone accents", place: "Rhode Island" },
-  { src: "/projects/obras-recentes/white-cape-dormers-siding.jpg", caption: "White Cape with dormers" },
-  { src: "/projects/obras-recentes/craftsman-bungalow-porch-siding.jpg", caption: "Craftsman bungalow with front porch" },
-  { src: "/projects/obras-recentes/gray-colonial-cupola-siding.jpg", caption: "Gray colonial with cupola" },
-  { src: "/projects/obras-recentes/light-gray-colonial-garage-siding.jpg", caption: "Light gray colonial with garage" },
-  { src: "/projects/obras-recentes/two-family-new-porch-siding.jpg", caption: "Two-family home with new porch" },
-  { src: "/projects/obras-recentes/gray-three-story-home-siding.jpg", caption: "Gray three-story home" },
-  { src: "/projects/obras-recentes/gray-building-exterior-stairs-siding.jpg", caption: "Gray building with exterior stairs" },
-  { src: "/projects/obras-recentes/white-home-exterior-stairs-siding.jpg", caption: "White home with exterior stairs" },
-  { src: "/projects/obras-recentes/crew-three-story-build-house-wrap.jpg", caption: "Crew at work on a three-story build" },
-  { src: "/projects/obras-recentes/crew-finishing-gable-siding.jpg", caption: "Crew finishing a gable on site" },
+  { src: "/projects/obras-recentes/seabrook-nh-white-cape-dormers-siding.jpg", caption: "White Cape with dormers", place: "Seabrook, NH" },
+  { src: "/projects/obras-recentes/seabrook-nh-craftsman-bungalow-porch-siding.jpg", caption: "Craftsman bungalow with front porch", place: "Seabrook, NH" },
+  { src: "/projects/obras-recentes/seabrook-nh-gray-colonial-cupola-siding.jpg", caption: "Gray colonial with cupola", place: "Seabrook, NH" },
+  { src: "/projects/obras-recentes/seabrook-nh-light-gray-colonial-garage-siding.jpg", caption: "Light gray colonial with garage", place: "Seabrook, NH" },
+  { src: "/projects/obras-recentes/seabrook-nh-gray-building-exterior-stairs-siding.jpg", caption: "Gray building with exterior stairs", place: "Seabrook, NH" },
+  { src: "/projects/obras-recentes/sandown-nh-white-home-exterior-stairs-siding.jpg", caption: "White home with exterior stairs", place: "Sandown, NH" },
+  { src: "/projects/obras-recentes/marlborough-ma-crew-three-story-build-house-wrap.jpg", caption: "Crew at work on a three-story build", place: "Marlborough, MA" },
+  { src: "/projects/obras-recentes/east-providence-ri-crew-finishing-gable-siding.jpg", caption: "Crew finishing a gable on site", place: "East Providence, RI" },
 ];
 
 export function getCase(slug: string): PortfolioCase | undefined {
