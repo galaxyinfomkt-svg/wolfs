@@ -35,7 +35,7 @@ export const BUSINESS = {
   // reputation widget keeps showing live reviews independently of this constant.
   // Read from the Google Business Profile on 2026-11-10. Update rating, count
   // AND asOf together — the site prints them as a dated snapshot.
-  reviews: { rating: 5.0, count: 36, asOf: "Nov 2026" },
+  reviews: { rating: 5.0, count: 38, asOf: "Dec 2026" },
   social: {
     instagram: "https://www.instagram.com/wolfs_siding_inc/",
     facebook: "https://www.facebook.com/wolfsiding",
