@@ -737,16 +737,16 @@ export default function HomePage() {
             <p className="mb-5 text-center text-sm font-semibold text-[#555]">Brands we install</p>
             <div className="grid grid-cols-5 items-center gap-x-2 gap-y-1 scroll-animate">
               {[
-                { src: `${CDN}/689a45c288c2d695b1b12618.webp`, alt: "James Hardie siding products", href: "https://www.jameshardie.com/" },
-                { src: `${CDN}/689a45c288c2d63dfcb125e1.webp`, alt: "CertainTeed siding by Saint-Gobain", href: "https://www.certainteed.com/" },
-                { src: `${CDN}/689a45c26bdead1e8a0135f4.webp`, alt: "Pella windows and doors", href: "https://www.pella.com/" },
-                { src: `${CDN}/689a45c26bdeadd6b40135f3.webp`, alt: "Ply Gem windows", href: "https://www.plygem.com/" },
-                { src: `${CDN}/689a45c2924ed980d5157631.webp`, alt: "Andersen windows and doors", href: "https://www.andersenwindows.com/" },
-                { src: `${CDN}/689a45c2924ed967cd157632.webp`, alt: "ProVia entry doors and siding", href: "https://www.provia.com/" },
-                { src: `${CDN}/689a45c2924ed90be6157633.webp`, alt: "Harvey windows and doors", href: "https://www.harveywindows.com/" },
-                { src: `${CDN}/689a45c28192733045c0173e.webp`, alt: "AZEK Building Products", href: "https://www.azek.com/" },
-                { src: `${CDN}/689a45c206592d8e44ebceb9.webp`, alt: "Simonton windows and doors", href: "https://www.simonton.com/" },
-                { src: `${CDN}/689a45c206592d0462ebceba.webp`, alt: "Alside siding and windows", href: "https://www.alside.com/" },
+                { src: "/brands/james-hardie.png", alt: "James Hardie siding products", href: "https://www.jameshardie.com/" },
+                { src: "/brands/certainteed.png", alt: "CertainTeed siding by Saint-Gobain", href: "https://www.certainteed.com/" },
+                { src: "/brands/pella.jpg", alt: "Pella windows and doors", href: "https://www.pella.com/" },
+                { src: "/brands/plygem.png", alt: "Ply Gem windows", href: "https://www.plygem.com/" },
+                { src: "/brands/andersen.png", alt: "Andersen windows and doors", href: "https://www.andersenwindows.com/" },
+                { src: "/brands/provia.png", alt: "ProVia entry doors and siding", href: "https://www.provia.com/" },
+                { src: "/brands/harvey.png", alt: "Harvey windows and doors", href: "https://www.harveywindows.com/" },
+                { src: "/brands/azek.png", alt: "AZEK Building Products", href: "https://www.azek.com/" },
+                { src: "/brands/simonton.jpg", alt: "Simonton windows and doors", href: "https://www.simonton.com/" },
+                { src: "/brands/alside.png", alt: "Alside siding and windows", href: "https://www.alside.com/" },
               ].map((brand) => (
                 <a
                   key={brand.alt}
@@ -754,14 +754,14 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={brand.alt}
-                  className="group flex h-20 items-center justify-center p-2"
+                  className="group flex h-20 items-center justify-center rounded-lg p-3 transition-all hover:bg-gray-50"
                 >
                   <Image
                     src={brand.src}
                     alt={brand.alt}
                     width={200}
                     height={80}
-                    className="max-h-14 w-auto object-contain"
+                    className="max-h-12 w-auto object-contain opacity-80 transition-opacity group-hover:opacity-100"
                   />
                 </a>
               ))}
