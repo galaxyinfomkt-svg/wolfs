@@ -326,7 +326,7 @@ export default async function CityServicePage({ params }: { params: Promise<Para
                 </h3>
                 <div className="grid grid-cols-2 gap-3">
                   {nearestWork(citySlug, 4).map((img) => (
-                    <div key={img.src} className="relative aspect-[4/3] rounded-xl overflow-hidden group">
+                    <Link key={img.src} href={img.href ?? "/projects"} className="relative block aspect-[4/3] rounded-xl overflow-hidden group">
                       <Image
                         src={img.src}
                         alt={`${img.caption} by Wolf's Siding, ${img.place}`}
@@ -338,7 +338,7 @@ export default async function CityServicePage({ params }: { params: Promise<Para
                         {img.caption}
                         <span className="block font-normal text-white/80">{img.place}</span>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </div>
