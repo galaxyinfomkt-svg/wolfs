@@ -124,6 +124,18 @@ export function businessNode() {
         })),
       })),
     },
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: BUSINESS.phoneE164,
+      contactType: "customer service",
+      areaServed: "MA",
+      availableLanguage: ["English", "Portuguese"],
+    },
+    potentialAction: {
+      "@type": "ReserveAction",
+      name: "Request Free Estimate",
+      target: `${BUSINESS.url}/contact`,
+    },
     // No self-declared aggregateRating: Google does not show stars for a
     // business's own rating and it can trigger a Search Console warning.
     sameAs: [
@@ -147,6 +159,17 @@ export function siteGraph() {
         description: `Founder of Wolf's Siding Inc. (${BUSINESS.foundedYear}), ${IN_TRADE_SINCE}.`,
         worksFor: businessRef,
         url: `${BUSINESS.url}/about`,
+        knowsAbout: [
+          "Vinyl siding installation",
+          "James Hardie fiber cement siding",
+          "Cedar shingle siding",
+          "Exterior trim installation",
+          "Residential exterior remodeling",
+          "Gutter installation",
+          "Roofing installation",
+          "New England residential construction",
+          "Massachusetts home improvement regulations",
+        ],
       },
       {
         "@type": "WebSite",

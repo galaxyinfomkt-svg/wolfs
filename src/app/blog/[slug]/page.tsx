@@ -75,6 +75,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     mainEntityOfPage: { "@type": "WebPage", "@id": `https://wolfs-siding.com/blog/${slug}` },
     articleSection: post.category,
     inLanguage: "en-US",
+    speakable: {
+      "@type": "SpeakableSpecification",
+      cssSelector: ["h1", "article h2"],
+    },
   };
 
   const faqLd = post.faq?.length
