@@ -83,6 +83,12 @@ export function sitemapGroups(): { core: MetadataRoute.Sitemap; cities: Metadata
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    {
+      url: `${BASE_URL}/before-after`,
+      lastModified: "2026-12-08",
+      changeFrequency: "monthly",
+      priority: 0.75,
+    },
   ];
 
   // Individual project pages: /projects/{slug}

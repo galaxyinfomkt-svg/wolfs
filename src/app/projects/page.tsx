@@ -143,6 +143,20 @@ export default function ProjectsPage() {
         </div>
       </section>
 
+      {/* ═══ BEFORE & AFTER LINK ═══ */}
+      <section className="bg-[#111] py-12 lg:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.1em] text-[#E00000]">See the transformation</p>
+            <h2 className="mt-1 text-2xl font-extrabold text-white lg:text-3xl">Before &amp; After</h2>
+            <p className="mt-2 text-white/70">Side-by-side photos from the same job: before tear-off, mid-install, and finished.</p>
+          </div>
+          <Link href="/before-after" className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#E00000] px-7 py-4 font-bold text-white hover:bg-[#CC0000] transition-colors">
+            View Before &amp; After →
+          </Link>
+        </div>
+      </section>
+
       {/* ═══ CTA BAND ═══ */}
       <section className="bg-[#E00000] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8 lg:py-14">
