@@ -18,6 +18,8 @@ export interface BlogPost {
   sources?: { label: string; url: string }[];
   /** "owner" = written/reviewed by Ezequias Lobo; "company" = staff-written, not yet owner-reviewed. */
   author?: "owner" | "company";
+  /** HowTo schema for procedural posts — renders rich steps in SERPs. */
+  howTo?: { name: string; steps: { name: string; text: string }[] };
 }
 
 const BASE_POSTS: BlogPost[] = [
@@ -313,6 +315,7 @@ const BASE_POSTS: BlogPost[] = [
     heroImage: "https://wolfs-siding.com/projects/craftsman-home-grafton-ma/grafton-ma-craftsman-light-gray-lap-siding-01.jpg",
     category: "Siding Guide",
     date: "2026-12-08",
+    updated: "2026-12-08",
     readTime: "7 min read",
     relatedService: "full-siding-replacement",
     author: "company" as const,
@@ -342,9 +345,20 @@ const BASE_POSTS: BlogPost[] = [
     heroImage: "https://wolfs-siding.com/projects/navy-transformation/after-1.jpg",
     category: "Siding Tips",
     date: "2026-12-08",
+    updated: "2026-12-08",
     readTime: "7 min read",
     relatedService: "full-siding-replacement",
     author: "company" as const,
+    howTo: {
+      name: "How to Choose a Siding Contractor in Massachusetts",
+      steps: [
+        { name: "Verify the HIC License", text: "Any contractor performing residential work over $1,000 must hold a valid Home Improvement Contractor (HIC) registration. Verify at ocabr.gov by searching the company name or registration number. An inactive or missing registration is a hard stop." },
+        { name: "Confirm Insurance Coverage", text: "Request certificates of insurance showing both general liability and workers' compensation. Ask the insurer to send the certificate directly to you with your name and address listed. Hesitation about providing this is a red flag." },
+        { name: "Review Local Work and References", text: "Ask to see completed projects near your home and request two or three references from projects done in the past 12 months. Drive by nearby installations and contact references to ask about timeline, surprises, and whether they would hire again." },
+        { name: "Evaluate the Written Estimate", text: "A professional estimate is written and itemized — covering removal, house wrap, materials by brand and profile, trim, sheathing inspection, payment schedule, and projected timeline. Never accept a vague or verbal estimate." },
+        { name: "Confirm Workmanship Warranty in Writing", text: "Ask for the workmanship warranty separate from the manufacturer's material warranty. Reputable contractors offer 1–5 years on labor in writing. Confirm it covers labor costs if something fails, not just materials." },
+      ],
+    },
     faq: [
       { q: "Is a HIC license required for siding in Massachusetts?", a: "Yes. Any contractor who performs work over $1,000 on a residential property must hold a valid Home Improvement Contractor (HIC) registration with the Massachusetts Office of Consumer Affairs and Business Regulation (OCABR). You can verify any contractor's HIC registration number at ocabr.gov. Working with an unlicensed contractor voids your protections under the Massachusetts Home Improvement Law." },
       { q: "Should I get multiple estimates for a siding project?", a: "Getting two or three estimates is reasonable. Focus less on the lowest number and more on the scope of work described and the materials specified. An estimate that omits removal, house wrap replacement, or trim should not be compared directly to one that includes them — the final cost of the cheaper estimate often catches up once those items are added back." },
@@ -371,9 +385,19 @@ const BASE_POSTS: BlogPost[] = [
     heroImage: "https://storage.googleapis.com/msgsndr/BCczy6muFwhd63dPhKCC/media/69309a3e0b0f9d5eef6c92ac.png",
     category: "Installation Guide",
     date: "2026-12-08",
+    updated: "2026-12-08",
     readTime: "5 min read",
     relatedService: "full-siding-replacement",
     author: "company" as const,
+    howTo: {
+      name: "How to Check if You Need a Siding Permit in Massachusetts",
+      steps: [
+        { name: "Check if your home is in a local historic district", text: "Contact your town's planning or historic preservation office, or search the Massachusetts Cultural Resource Information System (MACRIS). Homes in a local historic district require a Certificate of Appropriateness from the Historic District Commission before any exterior changes." },
+        { name: "Identify the full scope of work", text: "Like-for-like siding replacement typically does not require a permit. However, significant sheathing replacement, window or door changes, or new construction additions do. The more work happening behind the siding, the more likely a permit is needed." },
+        { name: "Contact the local building department", text: "Call the building department in your municipality before starting. Each town interprets the state building code (780 CMR) independently. A two-minute call confirms whether a permit is required for your specific project." },
+        { name: "Have your licensed contractor pull the permit", text: "When a permit is required, your contractor is responsible for pulling it, scheduling required inspections, and managing all paperwork. At Wolf's Siding, permit costs are included in project estimates when required." },
+      ],
+    },
     faq: [
       { q: "Do I need a building permit to replace siding in Massachusetts?", a: "In most Massachusetts municipalities, like-for-like siding replacement does not require a building permit. However, rules vary by town, and some jurisdictions require permits for any exterior work. If the project involves significant sheathing replacement, structural changes, or the home is in a historic district, additional permits or approvals may apply. When in doubt, your contractor should check with the local building department before starting." },
       { q: "What about homes in a Massachusetts historic district?", a: "Homes in a local historic district require a Certificate of Appropriateness from the local Historic District Commission (HDC) before any exterior changes — including siding material, color, and profile. Many communities including Concord, Lexington, Marblehead, Deerfield, and Nantucket have active local historic districts with specific review processes." },
@@ -398,6 +422,7 @@ const BASE_POSTS: BlogPost[] = [
     heroImage: "https://wolfs-siding.com/projects/obras-recentes/marlborough-ma-crew-three-story-build-house-wrap.jpg",
     category: "Installation Guide",
     date: "2026-12-08",
+    updated: "2026-12-08",
     readTime: "6 min read",
     relatedService: "full-siding-replacement",
     author: "company" as const,
@@ -425,6 +450,7 @@ const BASE_POSTS: BlogPost[] = [
     heroImage: "https://wolfs-siding.com/projects/sage-colonial-new-durham-nh/new-durham-nh-sage-green-colonial-siding-01.jpg",
     category: "Siding Comparison",
     date: "2026-12-08",
+    updated: "2026-12-08",
     readTime: "7 min read",
     relatedService: "clapboard-siding-installation",
     author: "company" as const,

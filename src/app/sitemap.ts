@@ -9,7 +9,7 @@ import { EXTRA_SERVICES } from "./data/extraServices";
 const BASE_URL = "https://wolfs-siding.com";
 // Date of the last real content change. Do not bump it without a change —
 // a lastmod Google learns to distrust is worse than none.
-const SITE_UPDATED = "2026-11-25";
+const SITE_UPDATED = "2026-12-08";
 
 /* The site's URLs in three groups. /sitemap.xml lists them all (the one
    submitted to Search Console); /sitemap-core.xml, /sitemap-cities.xml and
