@@ -20,6 +20,7 @@ import ReviewsSection from "../components/ReviewsSection";
 import { HeroStars, HeroCtas } from "../components/HeroBits";
 import CityServiceBrief from "../components/CityServiceBrief";
 import { EXTRA_SERVICES } from "../data/extraServices";
+import { BLOG_POSTS } from "../data/blog";
 
 export function generateStaticParams() {
   return generateCityParams();
@@ -86,6 +87,9 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
   const regionLabel = getRegionLabel(city.region);
   const cityLocal = getCityLocal(city);
   const nearby = getNearbyCities(city, 6);
+  const recentPosts = [...BLOG_POSTS]
+    .sort((a, b) => new Date(b.updated ?? b.date).getTime() - new Date(a.updated ?? a.date).getTime())
+    .slice(0, 3);
 
   // The business itself is declared once in the root layout (@id). Here we
   // only say what it offers in this town, pointing at that entity.
@@ -251,6 +255,30 @@ export default async function CityPage({ params }: { params: Promise<{ city: str
                   Our Nearest Jobs to <span className="text-[#E00000]">{city.name}</span>
                 </h2>
                 <ProjectBento photos={nearestWork(slug, 5)} />
+              </div>
+
+              {/* Related Articles */}
+              <div>
+                <h2 className="mb-6 text-3xl font-extrabold tracking-[-0.02em] text-black sm:text-4xl">
+                  Siding Resources for Massachusetts Homeowners
+                </h2>
+                <div className="grid sm:grid-cols-3 gap-4">
+                  {recentPosts.map((post) => (
+                    <Link
+                      key={post.slug}
+                      href={`/blog/${post.slug}`}
+                      className="group bg-[#F5F5F5] rounded-xl p-5 hover:bg-[#E00000]/5 transition-colors"
+                    >
+                      <span className="text-xs font-bold text-[#E00000] uppercase tracking-wide mb-2 block">{post.category}</span>
+                      <h3 className="font-bold text-black text-sm leading-snug mb-2 group-hover:text-[#E00000] transition-colors">{post.title}</h3>
+                      <span className="text-xs text-[#666]">{post.readTime}</span>
+                    </Link>
+                  ))}
+                </div>
+                <Link href="/blog" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#E00000] hover:underline">
+                  View all articles
+                  <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" strokeWidth={2.5} stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" /></svg>
+                </Link>
               </div>
 
               {/* Map */}
