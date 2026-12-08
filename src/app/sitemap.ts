@@ -11,7 +11,11 @@ const BASE_URL = "https://wolfs-siding.com";
 // a lastmod Google learns to distrust is worse than none.
 const SITE_UPDATED = "2026-11-25";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+/* The site's URLs in three groups. /sitemap.xml lists them all (the one
+   submitted to Search Console); /sitemap-core.xml, /sitemap-cities.xml and
+   /sitemap-city-services.xml list one group each so Search Console reports
+   how many pages of each group are indexed. */
+export function sitemapGroups(): { core: MetadataRoute.Sitemap; cities: MetadataRoute.Sitemap; cityServices: MetadataRoute.Sitemap } {
   // Homepage
   const homepage: MetadataRoute.Sitemap = [
     {
@@ -120,15 +124,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [
-    ...homepage,
-    ...companyPages,
-    ...servicePages,
-    ...projectsPage,
-    ...projectDetailPages,
-    ...cityPages,
-    ...cityServicePages,
-    ...blogIndex,
-    ...blogPostPages,
-  ];
+  return {
+    core: [...homepage, ...companyPages, ...servicePages, ...projectsPage, ...projectDetailPages, ...blogIndex, ...blogPostPages],
+    cities: cityPages,
+    cityServices: cityServicePages,
+  };
+}
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const g = sitemapGroups();
+  return [...g.core, ...g.cities, ...g.cityServices];
 }

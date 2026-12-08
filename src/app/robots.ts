@@ -23,7 +23,12 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "Bytespider", allow: "/" },
       { userAgent: "cohere-ai", allow: "/" },
     ],
-    sitemap: "https://wolfs-siding.com/sitemap.xml",
+    sitemap: [
+      "https://wolfs-siding.com/sitemap.xml",
+      "https://wolfs-siding.com/sitemap-core.xml",
+      "https://wolfs-siding.com/sitemap-cities.xml",
+      "https://wolfs-siding.com/sitemap-city-services.xml",
+    ],
     host: "https://wolfs-siding.com",
   };
 }
