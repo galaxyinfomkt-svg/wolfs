@@ -848,7 +848,7 @@ export default function HomePage() {
                   ))}
                 </div>
                 <span className="text-white font-bold">{REVIEW_RATING}</span>
-                <span className="text-white/50 text-sm">on Google</span>
+                <span className="text-white/50 text-sm">{BUSINESS.reviews.count} Google reviews</span>
               </div>
             </div>
 
