@@ -3,12 +3,12 @@ import { Inter } from "next/font/google";
 import FloatingPhone from "./components/FloatingPhone";
 import DeferredScripts from "./components/DeferredScripts";
 import { Analytics } from "@vercel/analytics/next";
-import { BUSINESS, SINCE } from "../config/business";
+import { BUSINESS, SINCE, REVIEW_RATING, REVIEW_COUNT } from "../config/business";
 import { siteGraph } from "../config/schema";
 import "./globals.css";
 
 import Script from "next/script";
-const META_DESC = `Siding, trim, windows, gutters & roofing across Massachusetts by Wolf's Siding, owner-run ${SINCE}. Free estimates. ${BUSINESS.phone}`;
+const META_DESC = `Rated ${REVIEW_RATING} · ${REVIEW_COUNT} reviews. Siding, trim, windows, gutters & roofing across Massachusetts by Wolf's Siding, owner-run ${SINCE}. Free estimates. ${BUSINESS.phone}`;
 
 const inter = Inter({
   variable: "--font-inter",
