@@ -8,6 +8,7 @@ import { siteGraph } from "../config/schema";
 import "./globals.css";
 
 import Script from "next/script";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 const META_DESC = `Rated ${REVIEW_RATING} · ${REVIEW_COUNT} reviews. Siding, trim, windows, gutters & roofing across Massachusetts by Wolf's Siding, owner-run ${SINCE}. Free estimates. ${BUSINESS.phone}`;
 
 const inter = Inter({
@@ -104,6 +105,7 @@ export default function RootLayout({
           data-tracking-id="tk_92b53d4b53e642c7992c5e6afc615036"
           strategy="afterInteractive"
         />
+      <GoogleAnalytics />
       </body>
     </html>
   );
